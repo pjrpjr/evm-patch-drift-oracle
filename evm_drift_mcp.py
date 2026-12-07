@@ -17,7 +17,7 @@ from typing import Any, BinaryIO, Callable, Dict, List, Mapping, Optional, Seque
 import evm_patch_drift_oracle as oracle
 import evm_security_evidence as evidence
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 SERVER_NAME = "evm-patch-drift-oracle"
 REGISTRY_NAME = "io.github.pjrpjr/evm-patch-drift-oracle"
 MCP_PROTOCOL_VERSION = "2024-11-05"

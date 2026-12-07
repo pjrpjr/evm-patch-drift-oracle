@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evm-patch-drift-oracle"
-version = "2.0.0"
+version = "2.0.1"
 description = "Zero-dependency Python 3 stdlib MCP & HTTP 402 x402 server for EVM proxy resolution, Sourcify v2 + Routescan drift detection, RFC 9116 security.txt lookup, and Base USDC verification."
 readme = "README.md"
 license = {text = "MIT"}

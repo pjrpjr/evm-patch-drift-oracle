@@ -39,12 +39,17 @@ You can explore **`evm-patch-drift-oracle`** directly on [Glama MCP Servers](htt
 }
 ```
 
-### 2. Run via GHCR OCI Container
+### 2. Connect Live Remote Streamable HTTP & HTTP 402 x402 Endpoint
+- **Streamable HTTP `/mcp`**: `https://evm-patch-drift-oracle.onrender.com/mcp`
+- **Discovery `/health`**: `https://evm-patch-drift-oracle.onrender.com/health`
+- **Paid x402 Organ ($0.18 Base USDC -> `...4d7B`)**: `https://evm-patch-drift-oracle.onrender.com/x402/pre-tx-security-evidence`
+
+### 3. Run via GHCR OCI Container
 ```bash
-docker run -i --rm ghcr.io/pjrpjr/evm-patch-drift-oracle:2.0.0
+docker run -i --rm ghcr.io/pjrpjr/evm-patch-drift-oracle:2.0.1
 ```
 
-### 3. Run Local Streamable HTTP MCP + x402 Server
+### 4. Run Local Streamable HTTP MCP + x402 Server
 ```bash
 python3 evm_drift_mcp.py --http 8080
 # Discovery & Base USDC x402 info: GET http://127.0.0.1:8080/health

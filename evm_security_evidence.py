@@ -18,7 +18,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional
 
 import evm_patch_drift_oracle as oracle
 
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 
 BASE_CHAIN_ID = 8453
 BASE_USDC_CONTRACT = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"

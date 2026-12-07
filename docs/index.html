@@ -63,10 +63,11 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="brand">evm-patch-drift-oracle v2.0.0</div>
+      <div class="brand">evm-patch-drift-oracle v2.0.1</div>
       <nav>
         <a href="https://github.com/pjrpjr/evm-patch-drift-oracle">GitHub</a>
         <a href="https://glama.ai/mcp/servers/pjrpjr/evm-patch-drift-oracle">Glama</a>
+        <a href="https://evm-patch-drift-oracle.onrender.com/health">Live API</a>
         <a href="https://registry.modelcontextprotocol.io">MCP Registry</a>
         <a href="#x402">x402 Base USDC</a>
       </nav>
@@ -96,9 +97,15 @@
   }
 }</pre>
 
-    <h2>Streamable HTTP &amp; Docker OCI</h2>
-<pre># Container (stdio default)
-docker run -i --rm ghcr.io/pjrpjr/evm-patch-drift-oracle:2.0.0
+    <h2>Remote Streamable HTTP &amp; Docker OCI</h2>
+<pre># Live Remote MCP Endpoint (Streamable HTTP JSON-RPC 2.0)
+https://evm-patch-drift-oracle.onrender.com/mcp
+
+# Live HTTP 402 Paid Organ ($0.18 Base Mainnet USDC -> ...4d7B)
+https://evm-patch-drift-oracle.onrender.com/x402/pre-tx-security-evidence
+
+# Container (stdio default)
+docker run -i --rm ghcr.io/pjrpjr/evm-patch-drift-oracle:2.0.1
 
 # Local Streamable HTTP (/mcp) + x402 Endpoint (/x402/pre-tx-security-evidence)
 python3 evm_drift_mcp.py --http 8080</pre>
