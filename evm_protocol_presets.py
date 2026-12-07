@@ -322,4 +322,76 @@ PROTOCOL_PRESETS: Dict[str, Dict[str, Any]] = {
             },
         ],
     },
+    "oneinch_aqua_eth": {
+        "category": "dex_amm",
+        "description": "1inch Aqua Ethereum core AquaRouter & AquaSwapVMRouter deterministic deployments",
+        "targets": [
+            {
+                "label": "OneInchAquaRouterEth",
+                "chain": "ethereum",
+                "address": "0x1111113ccf1426a8e30e2bff5e005d929bf6a90a",
+                "view_probes": ["owner()"],
+            },
+            {
+                "label": "OneInchAquaSwapVMRouterEth",
+                "chain": "ethereum",
+                "address": "0x111111338c5091e8440b67b168bae16a668ac0de",
+                "view_probes": ["AQUA()", "owner()"],
+            },
+        ],
+    },
+    "oneinch_aqua_base": {
+        "category": "dex_amm",
+        "description": "1inch Aqua Base mainnet AquaRouter & AquaSwapVMRouter deterministic deployments",
+        "targets": [
+            {
+                "label": "OneInchAquaRouterBase",
+                "chain": "base",
+                "address": "0x1111113ccf1426a8e30e2bff5e005d929bf6a90a",
+                "view_probes": ["owner()"],
+            },
+            {
+                "label": "OneInchAquaSwapVMRouterBase",
+                "chain": "base",
+                "address": "0x111111338c5091e8440b67b168bae16a668ac0de",
+                "view_probes": ["AQUA()", "owner()"],
+            },
+        ],
+    },
+    "multipli_avax": {
+        "category": "vaults",
+        "description": "Multipli Avalanche ERC1967Proxy xUSDC vault & VaultFundManager deployments",
+        "targets": [
+            {
+                "label": "MultipliXUSDCVaultProxyAvax",
+                "chain": "avalanche",
+                "address": "0xCF0Eb4ac018C06a16ED5c63484823C7805e7599D",
+                "view_probes": ["totalAssets()", "totalSupply()", "lastPricePerShare()"],
+            },
+            {
+                "label": "MultipliVaultFundManagerAvax",
+                "chain": "avalanche",
+                "address": "0x01e676EAA0C9780A88395c651349Cf08Fe52368e",
+                "view_probes": ["getTotalAssets()"],
+            },
+        ],
+    },
+    "ample_base": {
+        "category": "yield_aggregator",
+        "description": "Ample Finance Base AmpleEarnFactory & AmpleEarnCrossChainRouter deployments",
+        "targets": [
+            {
+                "label": "AmpleEarnFactoryBase",
+                "chain": "base",
+                "address": "0x62b304519ee30e205621920454c2802fb99dca67",
+                "view_probes": ["owner()"],
+            },
+            {
+                "label": "AmpleCrossChainRouterBase",
+                "chain": "base",
+                "address": "0xf132654d677034c804cfb6432d27526088deb0c5",
+                "view_probes": ["owner()"],
+            },
+        ],
+    },
 }

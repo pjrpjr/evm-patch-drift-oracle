@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>evm-patch-drift-oracle — Zero-Dependency EVM Drift & Pre-Tx Security MCP Server</title>
+  <meta name="description" content="Pure Python 3 stdlib MCP and HTTP 402 Base USDC server for live EVM proxy resolution, Sourcify v2 + Routescan verification, and RFC 9116 disclosure." />
+  <style>
+    :root {
+      --bg: #FBFBF8;
+      --surface: #F3F3EF;
+      --ink: #10110F;
+      --muted: #575B54;
+      --border: #D9DCD5;
+      --accent: #118453;
+      --accent-soft: rgba(17, 132, 83, 0.10);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 64px; }
+    header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-family: var(--mono); font-weight: 700; font-size: 16px; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    h1 { font-size: 28px; line-height: 1.22; margin: 28px 0 10px; letter-spacing: -0.02em; }
+    h2 { font-size: 19px; margin: 32px 0 12px; }
+    p.lead { color: var(--muted); max-width: 740px; margin: 0 0 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 14px; font-family: var(--mono); color: var(--accent); }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    pre {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.5;
+    }
+    .pill {
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">evm-patch-drift-oracle v2.0.0</div>
+      <nav>
+        <a href="https://github.com/pjrpjr/evm-patch-drift-oracle">GitHub</a>
+        <a href="https://glama.ai/mcp/servers/pjrpjr/evm-patch-drift-oracle">Glama</a>
+        <a href="https://registry.modelcontextprotocol.io">MCP Registry</a>
+        <a href="#x402">x402 Base USDC</a>
+      </nav>
+    </header>
+
+    <div style="margin-top: 26px;">
+      <span class="pill">MIT | Pure Python 3 Stdlib | Zero External Dependencies</span>
+      <h1>EVM Patch-Drift, Proxy Safety &amp; Pre-Tx Security Evidence MCP</h1>
+      <p class="lead">
+        Resolve EIP-1967, EIP-1822, Beacon, OpenZeppelin, and EIP-1167 proxies across 8 EVM chains,
+        verify live bytecode against Sourcify v2 and Routescan, query RFC 9116 <code>security.txt</code> contacts,
+        and settle automated Pre-Tx Security Evidence calls over Base Mainnet USDC (x402).
+      </p>
+    </div>
+
+    <h2>Quickstart (Claude Desktop, Cursor, Windsurf, Codex)</h2>
+<pre>{
+  "mcpServers": {
+    "evm-patch-drift-oracle": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/pjrpjr/evm-patch-drift-oracle",
+        "evm-patch-drift-oracle"
+      ]
+    }
+  }
+}</pre>
+
+    <h2>Streamable HTTP &amp; Docker OCI</h2>
+<pre># Container (stdio default)
+docker run -i --rm ghcr.io/pjrpjr/evm-patch-drift-oracle:2.0.0
+
+# Local Streamable HTTP (/mcp) + x402 Endpoint (/x402/pre-tx-security-evidence)
+python3 evm_drift_mcp.py --http 8080</pre>
+
+    <h2>7 Exposed MCP Tools</h2>
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>inspect_patch_drift</code></td><td>Resolve proxy chain, check UUPS <code>proxiableUUID()</code>, strip CBOR metadata, match Sourcify v2 bytecode.</td></tr>
+        <tr><td><code>list_protocol_presets</code></td><td>List 18 multi-chain DeFi protocol presets (Aave V3/V4, 1inch Aqua, Compound V3, Morpho, Lido, EigenLayer, Pendle, Veda, Yearn, Aero, Cap, Midas, Multipli, Ample, Harvest).</td></tr>
+        <tr><td><code>inspect_preset_drift</code></td><td>Batch-audit all target contracts inside a live protocol preset.</td></tr>
+        <tr><td><code>pre_tx_security_evidence</code></td><td>Full Pre-Tx / Pre-Audit Evidence Organ: drift check + Routescan cross-check + RFC 9116 disclosure + unified GREEN/AMBER/RED grade + SHA-256 capture.</td></tr>
+        <tr><td><code>verify_drift_receipt</code></td><td>Deterministic offline SHA-256 integrity verification for sealed evidence bundles.</td></tr>
+        <tr><td><code>verify_base_usdc_x402</code></td><td>Verify Base Mainnet USDC (<code>eip155:8453</code>) Transfer logs directly via public RPC receipt inspection.</td></tr>
+        <tr><td><code>resolve_security_contact</code></td><td>SSRF-guarded RFC 9116 <code>/.well-known/security.txt</code> disclosure &amp; PGP contact lookup.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="x402">Base Mainnet USDC x402 Settlement</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Paid HTTP Route</h3>
+        <p><code>POST /x402/pre-tx-security-evidence</code> returns HTTP <code>402</code> with Base USDC settlement instructions when unpaid.</p>
+      </div>
+      <div class="card">
+        <h3>Network &amp; Asset</h3>
+        <p>Base Mainnet (<code>eip155:8453</code>) USDC <code>0x833589fcd6edb6e08f4c7c32d4f71b54bda02913</code> ($0.18 USDC / call).</p>
+      </div>
+      <div class="card">
+        <h3>Recipient Wallet</h3>
+        <p><code>0x3A12566500467fa34987BB54791E450680Aa4d7B</code> (pass transaction hash in <code>X-Base-Tx-Hash</code>).</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

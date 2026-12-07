@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: evm-patch-drift-oracle
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python3 evm_drift_mcp.py --host 0.0.0.0 --http $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"

@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit and MCP/x402 contract tests with strict ResourceWarning checks
+        run: |
+          python3 -W error::ResourceWarning -m unittest discover -s . -p "test_*.py" -v
+      - name: Smoke check MCP CLI and Streamable HTTP discovery
+        run: |
+          python3 evm_drift_mcp.py --version
+          python3 evm_drift_mcp.py --list-tools | head -n 20
+          python3 -c "import evm_drift_mcp as m; st, _, body = m.handle_http_mcp_request('GET', '/health'); assert st == 200 and b'2.0.0' in body"
