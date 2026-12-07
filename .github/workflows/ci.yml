@@ -24,4 +24,4 @@ jobs:
         run: |
           python3 evm_drift_mcp.py --version
           python3 evm_drift_mcp.py --list-tools | head -n 20
-          python3 -c "import evm_drift_mcp as m; st, _, body = m.handle_http_mcp_request('GET', '/health'); assert st == 200 and b'2.0.0' in body"
+          python3 -c "import evm_drift_mcp as m; st, _, body = m.handle_http_mcp_request('GET', '/health'); assert st == 200 and m.__version__.encode() in body"
