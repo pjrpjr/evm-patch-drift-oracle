@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/mcp.py": {
+      "includeFiles": "evm_*.py"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/mcp" },
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/health", "destination": "/api/mcp" },
+    { "source": "/.well-known/mcp.json", "destination": "/api/mcp" },
+    { "source": "/.well-known/agent-card.json", "destination": "/api/mcp" },
+    { "source": "/x402/(.*)", "destination": "/api/mcp" }
+  ]
+}

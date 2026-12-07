@@ -1,0 +1,62 @@
+name: Publish Official MCP Registry & GHCR Container
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Derive and verify tag version matches server.json
+        id: meta
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          if [ "${TAG_VER}" = "main" ] || [ -z "${TAG_VER}" ]; then
+            TAG_VER="$(python3 -c "import json; print(json.load(open('server.json'))['version'])")"
+          fi
+          JSON_VER="$(python3 -c "import json; print(json.load(open('server.json'))['version'])")"
+          test "${TAG_VER}" = "${JSON_VER}"
+          echo "version=${TAG_VER}" >> "$GITHUB_OUTPUT"
+      - name: Run test suite before publish
+        run: python3 -W error::ResourceWarning -m unittest discover -s . -p "test_*.py" -v
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push OCI image to GHCR
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/pjrpjr/evm-patch-drift-oracle:${{ steps.meta.outputs.version }}
+            ghcr.io/pjrpjr/evm-patch-drift-oracle:latest
+      - name: Install mcp-publisher CLI
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" -o mcp-publisher.tar.gz
+          tar -xzf mcp-publisher.tar.gz mcp-publisher
+          chmod +x mcp-publisher
+          ./mcp-publisher --version
+      - name: Validate server.json against Official MCP Registry schema
+        run: ./mcp-publisher validate server.json
+      - name: Authenticate via GitHub OIDC and publish to Official MCP Registry
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json
+      - name: Verify live publication on registry.modelcontextprotocol.io
+        run: |
+          curl -fsSL "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fevm-patch-drift-oracle/versions/${{ steps.meta.outputs.version }}" | head -c 800

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pjrpjr/evm-patch-drift-oracle",
+  "title": "EVM Patch-Drift & Security Evidence Oracle (Zero-Dep MCP + x402)",
+  "description": "Zero-dep EVM proxy resolver, Sourcify v2 drift oracle, and Base USDC x402 security MCP server",
+  "version": "2.0.0",
+  "websiteUrl": "https://pjrpjr.github.io/evm-patch-drift-oracle/",
+  "repository": {
+    "url": "https://github.com/pjrpjr/evm-patch-drift-oracle",
+    "source": "github",
+    "id": "1486384359"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/pjrpjr/evm-patch-drift-oracle:2.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "zero_external_dependencies": true,
+      "tools_count": 7,
+      "tools": [
+        "inspect_patch_drift",
+        "list_protocol_presets",
+        "inspect_preset_drift",
+        "pre_tx_security_evidence",
+        "verify_drift_receipt",
+        "verify_base_usdc_x402",
+        "resolve_security_contact"
+      ],
+      "x402_rail": "eip155:8453",
+      "x402_asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "x402_recipient": "0x3A12566500467fa34987BB54791E450680Aa4d7B",
+      "bazaar_store": "https://store-v2.206.189.67.53.sslip.io/.well-known/agent-card.json"
+    }
+  }
+}
