@@ -1,0 +1,45 @@
+{
+  "mission_id": "MAINLINE-M04-EVM-PATCH-DRIFT",
+  "repo_url": "https://github.com/pjrpjr/evm-patch-drift-oracle.git",
+  "updated_utc": "2026-12-07T06:43:30Z",
+  "model": "gemini-4-neon-xhigh",
+  "tests_passed": 19,
+  "tests_total": 19,
+  "external_receipts_sha256": "a94b1d1835593bbf96b4a20e2f1ec19c9936761c62d3a450490b675b40cb736f",
+  "measured_metrics": {
+    "offline_unit_tests_passed": 19,
+    "offline_unit_tests_total": 19,
+    "offline_unit_tests_skipped": 0,
+    "offline_unit_test_runtime_sec": 0.135,
+    "live_public_rpc_checks_passed": 6,
+    "live_public_rpc_checks_total": 6,
+    "live_chains_verified": [
+      "arbitrum",
+      "ethereum",
+      "base"
+    ],
+    "live_proxy_standards_verified": [
+      "eip1967",
+      "eip1967_uups",
+      "eip1967_beacon"
+    ],
+    "live_block_numbers": {
+      "arbitrum": 531024210,
+      "ethereum": 26576611,
+      "base": 67176719
+    },
+    "scar_harvest_arb01_live_detection": {
+      "target": "0x539e399478f31cc330e769bcb8d54c2ce249ca6b",
+      "resolved_implementation": "0x3bc5c6d591cee9c23369fce48f38ed7c6dfc9093",
+      "auto_guard_status": "PROBE_DRIFT_DETECTED",
+      "explicit_guard_status": "UNDEPLOYED_REPO_DRIFT",
+      "false_positive_risk": true,
+      "undeployed_selector": "0xa2656c73",
+      "sourcify_verification_verdict": "verified_exact_bytecode"
+    },
+    "third_party_dependencies": 0,
+    "exploit_pocs_count": 0
+  },
+  "verdict": "PASS_VERIFIED",
+  "next_wave_action": "Add ERC-1967 ProxyAdmin owner/timelock read-only telemetry and Aragon/Safe/Diamond facet read-only resolution, then deploy updated evm_patch_drift_hand.py to causal-bazaar hosted x402 endpoint."
+}

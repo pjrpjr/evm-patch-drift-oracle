@@ -8,9 +8,10 @@ Built to help auditors and security agents verify deployed mainnet/L2 implementa
 
 - **Pure stdlib Keccak-256 & ABI encoder**: Zero third-party Python dependencies required (`eth_abi`, `web3.py` not needed).
 - **8-Chain Fixed PublicNode Allowlist**: `ethereum`, `arbitrum`, `base`, `optimism`, `bsc`, `polygon`, `avalanche`, and `gnosis` (strict chain-key allowlist prevents SSRF).
-- **Multi-Standard Proxy Resolution**: Automatically resolves `eip1967` (`implementation` / `admin`), `eip1967_beacon`, `zeppelin_os`, and `eip1167` minimal proxy clones.
-- **Sourcify v2 Verification**: Fetches exact/partial compilation match metadata (`contract_name`, `matchId`, compiler match status) for both proxy and resolved implementation addresses.
-- **14 Curated L1/L2 DeFi Watchlist Presets**: Batch verification across live flagship contracts with SHA-256 forensic capture digests.
+- **Multi-Standard Proxy Resolution**: Automatically resolves `eip1967` (`implementation` / `admin`), `eip1967_uups` (`proxiableUUID()` + proxy `notDelegated` guard), `eip1967_beacon` (with beacon bytecode & Sourcify verification), `erc1822_uups` (`PROXIABLE` slot), `zeppelin_os`, and `eip1167` minimal proxy clones (including leading-zero-optimized clones and bounded multi-hop forwarding with cycle/dirty-slot anomaly guards).
+- **Sourcify v2 Bytecode Drift Verification**: Fetches exact/partial compilation metadata (`contract_name`, `match_id`, runtime `transformations`, verified ABI selectors, and `proxyResolution`) and cross-checks live RPC `eth_getCode` SHA-256 and CBOR-stripped code digests against Sourcify v2 `runtimeBytecode`.
+- **SCAR-HARVEST-ARB01 Undeployed-Repo-Commit Guard**: Pure-stdlib EVM `PUSH4`/`PUSH3` opcode selector walker + Sourcify v2 ABI + live `eth_call` classification distinguishes undeployed repo selectors (`undeployed_selector`) from reverted live selectors (`reverted_existing_selector`) to block stale/undeployed repo commit false positives.
+- **14 Curated L1/L2 DeFi Watchlist Presets**: Batch verification across live flagship contracts with summary rollups and SHA-256 forensic capture digests.
 
 ## Quickstart
 
@@ -28,6 +29,16 @@ python3 evm_patch_drift_oracle.py \
   --address 0x88887bE419578051FF9F4eb6C858A951921D8888 \
   --probe "totalSupply()" \
   --probe "totalAssets()" \
+  --no-tsa
+
+# Guard against undeployed repo commit false positives (SCAR-HARVEST-ARB01)
+python3 evm_patch_drift_oracle.py \
+  --chain arbitrum \
+  --address 0x539e399478f31cc330E769BcB8D54C2CE249Ca6B \
+  --probe "pendingFee()" \
+  --probe "feeFloor()" \
+  --expect-selector "feeFloor()" \
+  --commit-ref "SCAR-HARVEST-ARB01" \
   --no-tsa
 ```
 
@@ -60,5 +71,9 @@ A live hosted instance with FreeTSA RFC 3161 cryptographic timestamps is availab
 ## Testing
 
 ```bash
+# Offline deterministic unit & SCAR-HARVEST-ARB01 regression tests
 python3 -m unittest discover -v
+
+# Optional live read-only public RPC + Sourcify v2 verification (Ethereum, Arbitrum, Base)
+python3 verify_live_public_rpc.py
 ```
