@@ -25,8 +25,15 @@ def handle(inputs: Dict[str, Any]) -> Dict[str, Any]:
     chain = str(inputs.get("chain") or "ethereum").strip().lower()
     raw_probes = inputs.get("view_probes")
     probes: Optional[Iterable[str]] = raw_probes if isinstance(raw_probes, list) else None
+    raw_expectation = inputs.get("repo_expectation")
+    repo_expectation: Optional[Dict[str, Any]] = raw_expectation if isinstance(raw_expectation, dict) else None
     out = evm_patch_drift_oracle.inspect_patch_drift(
-        addr, chain=chain, view_probes=probes, include_tsa=include_tsa, timeout=12
+        addr,
+        chain=chain,
+        view_probes=probes,
+        include_tsa=include_tsa,
+        timeout=12,
+        repo_expectation=repo_expectation,
     )
     out["transport"] = "racknerd_us_direct"
     return out
